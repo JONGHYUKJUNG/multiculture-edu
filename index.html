@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지구촌 문화 탐험대 - 다문화 이해교육</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+    background:linear-gradient(160deg,#fff4ec 0%,#fdeeff 50%,#e9f7ff 100%);
+    color:#3a2e3f; line-height:1.6;
+  }
+  .wrap { max-width:860px; margin:0 auto; padding:24px 16px 60px; }
+
+  header { text-align:center; padding:36px 16px 20px; }
+  .badge {
+    display:inline-block; background:#5b2a6e; color:#ffe066;
+    font-size:13px; letter-spacing:2px; padding:6px 16px; border-radius:20px; font-weight:bold;
+  }
+  h1 { font-size:34px; margin:14px 0 10px; color:#4a1f5c; }
+  .subtitle { font-size:16px; color:#7a5c88; max-width:600px; margin:0 auto; }
+
+  .gauge-box {
+    background:#fff; border-radius:20px; padding:18px 22px; margin:24px 0;
+    box-shadow:0 4px 14px rgba(120,60,140,.1); text-align:center;
+  }
+  .gauge-title { font-weight:bold; color:#8a3fa8; margin-bottom:10px; }
+  .gauge-bar { height:22px; background:#f3e8f7; border-radius:12px; overflow:hidden; }
+  .gauge-fill {
+    height:100%; width:0%; border-radius:12px;
+    background:linear-gradient(90deg,#ff9f68,#f368a8,#8f6ff5);
+    transition:width .6s ease;
+  }
+  .stars { font-size:24px; margin-top:8px; letter-spacing:4px; }
+
+  nav { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:10px; }
+  nav a {
+    text-decoration:none; background:#fff; color:#8a3fa8; font-weight:bold;
+    padding:9px 14px; border-radius:20px; font-size:13.5px;
+    box-shadow:0 2px 8px rgba(120,60,140,.12); transition:.2s;
+  }
+  nav a:hover { background:#8a3fa8; color:#fff; }
+
+  section {
+    background:#fff; border-radius:24px; padding:30px 26px; margin:26px 0;
+    box-shadow:0 6px 18px rgba(120,60,140,.08);
+  }
+  .mission-tag {
+    display:inline-block; background:#f7ecfb; color:#8a3fa8; font-weight:bold;
+    font-size:12px; letter-spacing:2px; padding:5px 14px; border-radius:16px;
+  }
+  section h2 { font-size:26px; margin:10px 0 16px; color:#4a1f5c; }
+
+  .speech {
+    display:flex; gap:14px; align-items:flex-start; background:#fdf4ff;
+    border-radius:16px; padding:16px 18px; margin-bottom:20px;
+  }
+  .speech .face { font-size:40px; }
+  .speech p { font-size:15px; }
+  .speech b { color:#8a3fa8; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:14px 0 20px; }
+  .kcard {
+    background:#fffbfd; border:2px solid #f0e0f5; border-radius:16px;
+    padding:16px 12px; text-align:center; transition:.2s;
+  }
+  .kcard:hover { border-color:#d9a3ec; transform:translateY(-3px); }
+  .kcard .ico { font-size:30px; }
+  .kcard h3 { font-size:16px; margin:6px 0 4px; color:#8a3fa8; }
+  .kcard p { font-size:13px; color:#9a7fa8; }
+
+  .tip {
+    background:#fff6e0; border-left:5px solid #ffc94d; border-radius:10px;
+    padding:12px 16px; font-size:14px; margin:16px 0;
+  }
+
+  .btn {
+    display:inline-block; border:none; cursor:pointer; font-weight:bold;
+    background:linear-gradient(90deg,#f368a8,#8f6ff5); color:#fff;
+    padding:12px 26px; border-radius:24px; font-size:15px; transition:.2s;
+  }
+  .btn:hover { transform:scale(1.05); }
+  .btn.sub { background:#f5edf8; color:#8a3fa8; }
+  .btn:disabled { background:#d8cde0; cursor:default; transform:none; }
+  .done-msg { color:#ff8f3c; font-weight:bold; margin-top:10px; display:none; }
+
+  .choice { display:block; width:100%; text-align:left; background:#fffbfd;
+    border:2px solid #f0e0f5; border-radius:14px; padding:13px 16px;
+    font-size:15px; margin:8px 0; cursor:pointer; transition:.15s; }
+  .choice:hover { border-color:#d9a3ec; }
+  .choice.ok { border-color:#43c66f; background:#ecfbf1; }
+  .choice.no { border-color:#ff6b6b; background:#fff0f0; }
+  .explain { font-size:14px; margin:6px 0 14px; display:none; }
+
+  textarea, input[type=text] {
+    width:100%; border:2px solid #f0e0f5; border-radius:12px; padding:12px;
+    font-size:15px; font-family:inherit; resize:vertical; margin:6px 0 14px;
+  }
+  textarea:focus, input:focus { outline:none; border-color:#d9a3ec; }
+
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; }
+  .tags label {
+    background:#fffbfd; border:2px solid #f0e0f5; border-radius:20px;
+    padding:8px 14px; font-size:14px; cursor:pointer; user-select:none;
+  }
+  .tags input { display:none; }
+  .tags label:has(input:checked) { background:#8f6ff5; color:#fff; border-color:#8f6ff5; }
+
+  #promiseCard {
+    display:none; background:linear-gradient(135deg,#fff7ec,#f6efff);
+    border:3px dashed #ffc94d; border-radius:18px; padding:24px; text-align:center; margin-top:18px;
+  }
+  #promiseCard h3 { color:#d2771e; margin-bottom:10px; }
+
+  /* 미션2: 세계 여행 플립 카드 */
+  .trip { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:16px 0; }
+  .tcard { perspective:800px; cursor:pointer; min-height:190px; }
+  .tcard .inner {
+    position:relative; width:100%; height:100%; min-height:190px;
+    transition:transform .5s; transform-style:preserve-3d;
+  }
+  .tcard.flip .inner { transform:rotateY(180deg); }
+  .tface {
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:16px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:12px; text-align:center;
+  }
+  .tfront { background:linear-gradient(135deg,#8f6ff5,#f368a8); color:#fff; }
+  .tfront .flag { font-size:44px; }
+  .tfront h3 { font-size:18px; margin-top:6px; }
+  .tfront small { opacity:.85; }
+  .tback { background:#fffbfd; border:2px solid #d9a3ec; transform:rotateY(180deg); }
+  .tback h3 { color:#8a3fa8; font-size:15px; margin-bottom:4px; }
+  .tback p { font-size:12.5px; color:#6d5578; line-height:1.5; }
+  .trip-count { font-weight:bold; color:#8a3fa8; }
+
+  /* 미션3: 분류 게임 */
+  #sortCard {
+    background:#fffbfd; border:2px solid #f0e0f5; border-radius:18px;
+    padding:26px 18px; text-align:center; font-size:17px; font-weight:bold; min-height:110px;
+    display:flex; align-items:center; justify-content:center; margin:14px 0;
+  }
+  .sort-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .sort-btns button {
+    border:none; cursor:pointer; font-weight:bold; font-size:16px;
+    padding:14px 30px; border-radius:16px; transition:.15s;
+  }
+  .sb-respect { background:#e8f7ee; color:#1f8a4c; border:2px solid #9adbb4 !important; }
+  .sb-bias { background:#fdeaea; color:#c04545; border:2px solid #f3b1b1 !important; }
+  .sort-btns button:hover { transform:scale(1.06); }
+  #sortFeed { font-size:14.5px; min-height:44px; margin:10px 0; }
+
+  /* 스피드 퀴즈 */
+  .speed-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .timer {
+    font-size:22px; font-weight:bold; color:#fff; background:#8f6ff5;
+    padding:6px 18px; border-radius:14px;
+  }
+  .timer.danger { background:#ff6b6b; animation:blink .5s infinite alternate; }
+  @keyframes blink { from{opacity:1} to{opacity:.55} }
+  .combo { font-weight:bold; color:#f368a8; font-size:16px; }
+  #speedQ {
+    background:linear-gradient(135deg,#fdf4ff,#f0f7ff); border-radius:18px;
+    padding:24px 16px; text-align:center; margin:12px 0;
+  }
+  #speedQ .big { font-size:46px; }
+  #speedQ .qt { font-size:18px; font-weight:bold; margin-top:6px; color:#4a1f5c; }
+  .speed-opts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media (max-width:560px){ .speed-opts { grid-template-columns:1fr; } }
+  .speed-opts button {
+    border:2px solid #f0e0f5; background:#fff; border-radius:14px; padding:14px 8px;
+    font-size:16px; font-weight:bold; color:#4a1f5c; cursor:pointer; transition:.1s;
+  }
+  .speed-opts button:hover { border-color:#8f6ff5; background:#f6efff; }
+  .flash-ok { background:#ecfbf1 !important; border-color:#43c66f !important; }
+  .flash-no { background:#fff0f0 !important; border-color:#ff6b6b !important; }
+
+  footer { text-align:center; color:#a88bb5; font-size:13px; margin-top:30px; }
+  .score { font-weight:bold; color:#8a3fa8; font-size:16px; margin:10px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">SPECIAL MISSION · GRADE 4</span>
+  <h1>🌍 지구촌 문화 탐험대!</h1>
+  <p class="subtitle">세계 여러 나라의 문화를 여행하며 '다르다'와 '틀리다'의 차이를 배우고, 서로 다른 문화를 존중하는 멋진 지구촌 시민이 되어 봐요.</p>
+</header>
+
+<div class="gauge-box">
+  <div class="gauge-title">✈️ 나의 지구촌 여권 — 미션을 완료하고 도장(별) 7개를 모아 보세요!</div>
+  <div class="gauge-bar"><div class="gauge-fill" id="gauge"></div></div>
+  <div class="stars" id="starBox">☆☆☆☆☆☆☆</div>
+</div>
+
+<nav>
+  <a href="#m1">📚 배우기</a>
+  <a href="#m2">✈️ 세계 여행</a>
+  <a href="#m3">⚖️ 존중 vs 편견</a>
+  <a href="#m4">🤝 선택 미션</a>
+  <a href="#m5">🧠 퀴즈 도전</a>
+  <a href="#m6">💡 선언 연구소</a>
+  <a href="#m7">⚡ 스피드 퀴즈</a>
+</nav>
+
+<!-- ============ MISSION 01 ============ -->
+<section id="m1">
+  <span class="mission-tag">MISSION 01 · 알아보기</span>
+  <h2>문화 다양성이란?</h2>
+
+  <div class="speech">
+    <div class="face">🐧</div>
+    <p><b>안녕! 나는 세계 여행가 펭귄 포포야.</b><br>
+    <b>문화</b>란 한 나라나 집단의 사람들이 오랫동안 함께 만들어 온 <b>생활 방식</b>이에요.
+    먹는 음식, 입는 옷, 쓰는 말, 인사하는 방법, 명절과 놀이까지 모두 문화랍니다.
+    나라마다 날씨·역사·환경이 다르기 때문에 문화도 서로 달라요.
+    기억하세요! 문화는 <b>'틀린 것'이 아니라 '다른 것'</b>이에요.</p>
+  </div>
+
+  <h3 style="margin-bottom:6px;">🧩 문화를 이루는 것들</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🍚</div><h3>음식</h3><p>김치, 쌀국수, 카레, 타코… 손으로 먹는 나라도 있어요.</p></div>
+    <div class="kcard"><div class="ico">👘</div><h3>옷</h3><p>한복, 기모노, 사리, 아오자이 등 전통 의상이 달라요.</p></div>
+    <div class="kcard"><div class="ico">🗣️</div><h3>말과 인사</h3><p>악수, 포옹, 합장, 고개 숙이기… 인사법도 가지각색!</p></div>
+    <div class="kcard"><div class="ico">🎉</div><h3>명절과 축제</h3><p>설날, 춘절, 송크란, 라마단 등 기념하는 날이 달라요.</p></div>
+    <div class="kcard"><div class="ico">🏠</div><h3>집과 생활</h3><p>기후에 따라 집 모양과 사는 방식이 달라요.</p></div>
+    <div class="kcard"><div class="ico">🎮</div><h3>놀이와 예술</h3><p>음악, 춤, 전통 놀이도 소중한 문화예요.</p></div>
+  </div>
+
+  <h3 style="margin-bottom:6px;">🤔 '다르다'와 '틀리다'는 달라요!</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🌈</div><h3>다르다</h3><p>서로 같지 않다는 뜻. "인도 카레는 한국 카레와 달라요." → 비교일 뿐, 좋고 나쁨이 없어요.</p></div>
+    <div class="kcard"><div class="ico">❌</div><h3>틀리다</h3><p>정답이 아니라는 뜻. "1+1=3은 틀려요." → 문화에는 정답이 없으니 '틀린 문화'는 없어요!</p></div>
+  </div>
+
+  <h3 style="margin-bottom:6px;">🔑 존중의 비밀 열쇠 5가지</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">👁️</div><h3>열린 눈</h3><p>낯선 문화를 신기하게, 궁금하게 바라보기</p></div>
+    <div class="kcard"><div class="ico">👂</div><h3>경청</h3><p>친구의 문화 이야기를 끝까지 들어 주기</p></div>
+    <div class="kcard"><div class="ico">⚖️</div><h3>공평</h3><p>피부색·언어·출신으로 차별하지 않기</p></div>
+    <div class="kcard"><div class="ico">💬</div><h3>바른 말</h3><p>놀리는 말 대신 존중하는 말 쓰기</p></div>
+    <div class="kcard"><div class="ico">🤝</div><h3>함께하기</h3><p>먼저 다가가 친구가 되어 주기</p></div>
+  </div>
+
+  <div class="tip">💬 <b>기억해요!</b> 우리나라에도 여러 나라에서 온 친구들이 함께 살고 있어요.
+  세계가 모두 똑같다면 여행도, 새로운 음식도, 멋진 축제도 없겠죠?
+  <b>다양함은 지구촌을 더 풍요롭게 만드는 보물이에요!</b></div>
+
+  <button class="btn" onclick="complete(1,this)">배우기 미션 완료! ⭐</button>
+  <div class="done-msg" id="d1">🎉 여권에 첫 번째 도장을 찍었어요!</div>
+</section>
+
+<!-- ============ MISSION 02 : 세계 문화 여행 ============ -->
+<section id="m2">
+  <span class="mission-tag">MISSION 02 · 세계 문화 여행</span>
+  <h2>비행기 타고 문화 탐험! ✈️</h2>
+  <p>카드를 눌러 뒤집으면 그 나라의 문화가 나와요. <b>8개 나라를 모두 방문</b>하면 여권 도장을 받아요!
+  <span class="trip-count" id="tripCount">방문한 나라: 0 / 8</span></p>
+  <div class="trip" id="tripBox"></div>
+
+  <p style="margin-top:6px;">✍️ <b>여행 소감 쓰기</b> : 가장 기억에 남는 나라와 그 이유, 그리고 우리나라와 비슷한 점이나 다른 점을 적어 보세요.</p>
+  <textarea rows="3" placeholder="예) 인도는 손으로 밥을 먹는다는 게 신기했어요. 숟가락이 없어서가 아니라 음식을 더 가깝게 느끼는 문화래요."></textarea>
+  <div class="done-msg" id="d2">🎉 세계 일주 완료! 두 번째 도장을 찍었어요!</div>
+</section>
+
+<!-- ============ MISSION 03 : 존중 vs 편견 ============ -->
+<section id="m3">
+  <span class="mission-tag">MISSION 03 · 판정단</span>
+  <h2>존중 vs 편견 판정 게임 ⚖️</h2>
+  <p>문장을 읽고 <b>존중하는 생각</b>인지 <b>편견(한쪽으로 치우친 잘못된 생각)</b>인지 판정해 보세요!
+  8문제 중 <b>7개 이상</b> 맞히면 도장을 받아요.</p>
+  <div id="sortCard">판정 시작 버튼을 눌러 주세요!</div>
+  <div class="sort-btns" id="sortBtns" style="display:none;">
+    <button class="sb-respect" onclick="judge(true)">🌈 존중이에요</button>
+    <button class="sb-bias" onclick="judge(false)">⚠️ 편견이에요</button>
+  </div>
+  <p id="sortFeed"></p>
+  <p class="score" id="sortScore"></p>
+  <button class="btn" id="sortStart" onclick="initSort()">판정 시작! ▶</button>
+  <div class="done-msg" id="d3">🎉 명판정! 세 번째 도장을 찍었어요!</div>
+</section>
+
+<!-- ============ MISSION 04 : 선택 게임 ============ -->
+<section id="m4">
+  <span class="mission-tag">MISSION 04 · 게임으로 익히기</span>
+  <h2>슬기로운 지구촌 선택 게임 🤝</h2>
+  <p>교실과 생활 속 상황이에요. 더 존중하는 선택을 골라 보세요. 4문제 모두 성공하면 도장을 받아요!</p>
+  <div id="gameBox"></div>
+  <p class="score" id="gameScore"></p>
+  <button class="btn sub" onclick="initGame()">게임 다시 하기 ↻</button>
+  <div class="done-msg" id="d4">🎉 네 번째 도장을 찍었어요!</div>
+</section>
+
+<!-- ============ MISSION 05 : 퀴즈 ============ -->
+<section id="m5">
+  <span class="mission-tag">MISSION 05 · 실력 확인</span>
+  <h2>지구촌 시민 퀴즈 🧠</h2>
+  <p>6문제 중 4개 이상 맞히면 도장을 받아요!</p>
+  <div id="quizBox"></div>
+  <p class="score" id="quizScore"></p>
+  <button class="btn sub" onclick="initQuiz()">퀴즈 다시 도전 ↻</button>
+  <div class="done-msg" id="d5">🎉 다섯 번째 도장을 찍었어요!</div>
+</section>
+
+<!-- ============ MISSION 06 : 선언 연구소 ============ -->
+<section id="m6">
+  <span class="mission-tag">MISSION 06 · 직접 만들기</span>
+  <h2>나의 존중 선언 연구소 💡</h2>
+
+  <div class="speech">
+    <div class="face">🧑‍🔬</div>
+    <p><b>지구촌 시민 연구원이 되어 보세요!</b><br>멋진 선언은 나의 교실과 생활을 돌아보는 데서 시작해요. 내가 실천할 수 있는 존중 선언을 만들어요.</p>
+  </div>
+
+  <p><b>1. 어디에서 실천할 선언인가요?</b></p>
+  <div class="tags" id="whenTags">
+    <label><input type="radio" name="when" value="우리 교실에서">우리 교실에서</label>
+    <label><input type="radio" name="when" value="급식 시간에">급식 시간에</label>
+    <label><input type="radio" name="when" value="운동장·놀이터에서">운동장·놀이터에서</label>
+    <label><input type="radio" name="when" value="온라인·게임 속에서">온라인·게임 속에서</label>
+    <label><input type="radio" name="when" value="우리 동네에서">우리 동네에서</label>
+  </div>
+
+  <p><b>2. 그곳에서 어떤 일이 있었나요? (본 것, 들은 것, 느낀 것)</b></p>
+  <textarea id="worry" rows="2" placeholder="예) 친구가 다른 나라 음식 냄새가 이상하다고 놀리는 걸 봤어요."></textarea>
+
+  <p><b>3. 나의 존중 선언을 만들어 보세요.</b></p>
+  <textarea id="promise" rows="2" placeholder="예) 나는 친구의 문화를 놀리지 않고, 먼저 '그거 궁금해! 알려 줘'라고 말하겠습니다."></textarea>
+
+  <p><b>4. 어떤 비밀 열쇠를 사용했나요? (여러 개 선택 가능)</b></p>
+  <div class="tags" id="keyTags">
+    <label><input type="checkbox" value="👁️ 열린 눈">👁️ 열린 눈</label>
+    <label><input type="checkbox" value="👂 경청">👂 경청</label>
+    <label><input type="checkbox" value="⚖️ 공평">⚖️ 공평</label>
+    <label><input type="checkbox" value="💬 바른 말">💬 바른 말</label>
+    <label><input type="checkbox" value="🤝 함께하기">🤝 함께하기</label>
+  </div>
+
+  <p><b>5. 연구원 이름</b></p>
+  <input type="text" id="resName" placeholder="이름을 적어 주세요">
+
+  <button class="btn" onclick="makePromise()">나의 존중 선언 만들기 ✨</button>
+
+  <div id="promiseCard">
+    <h3>🏅 지구촌 시민 존중 선언 🏅</h3>
+    <div id="cardBody"></div>
+    <br><button class="btn sub" onclick="window.print()">선언 인쇄하기 🖨️</button>
+  </div>
+  <div class="done-msg" id="d6">🎉 여섯 번째 도장을 찍었어요!</div>
+
+  <div class="tip">🤝 <b>함께 실천하기</b> : 새로 온 친구에게 먼저 인사하기 · 다른 나라 음식 맛보고 "맛이 달라서 신기해!"라고 말하기 · 친구 나라의 인사말 하나 배워 보기 · 놀리는 말이 들리면 "그건 존중이 아니야"라고 말해 주기</div>
+</section>
+
+<!-- ============ MISSION 07 : 스피드 퀴즈 ============ -->
+<section id="m7">
+  <span class="mission-tag">FINAL GAME · 타임어택!</span>
+  <h2>⚡ 지구촌 스피드 퀴즈 ⚡</h2>
+  <p><b>60초</b> 안에 세계 문화 문제를 최대한 많이 맞혀 보세요! 연속으로 맞히면 <b>콤보 보너스 🔥</b>가 터져요.
+  <b>10점 이상</b> 얻으면 마지막 도장을 받아요. (맞히면 +1점, 3콤보마다 +1점 보너스)</p>
+
+  <div class="speed-top">
+    <div class="timer" id="spTimer">⏱ 60초</div>
+    <div class="score" id="spScore">점수: 0점</div>
+    <div class="combo" id="spCombo"></div>
+  </div>
+
+  <div id="speedQ"><div class="big">🌍</div><div class="qt">시작 버튼을 누르면 바로 출발!</div></div>
+  <div class="speed-opts" id="spOpts"></div>
+  <p class="score" id="spResult"></p>
+  <button class="btn" id="spStart" onclick="startSpeed()">스피드 퀴즈 시작! 🚀</button>
+  <div class="done-msg" id="d7">🏆 모든 도장 획득! 당신은 진정한 지구촌 시민입니다! 🌍</div>
+</section>
+
+<footer>지구촌 문화 탐험대 · 초등학교 4학년 다문화 이해교육 (문화 다양성의 이해 및 존중)</footer>
+</div>
+
+<script>
+/* ---------- 별(도장) 게이지 : 7개 ---------- */
+const TOTAL = 7;
+const got = Array(TOTAL).fill(false);
+function complete(n, btn){
+  if(got[n-1]) return;
+  got[n-1] = true;
+  if(btn) btn.disabled = true;
+  document.getElementById('d'+n).style.display = 'block';
+  const c = got.filter(Boolean).length;
+  document.getElementById('gauge').style.width = (c/TOTAL*100)+'%';
+  document.getElementById('starBox').textContent = '⭐'.repeat(c) + '☆'.repeat(TOTAL-c);
+}
+
+/* ---------- 미션2 : 세계 여행 플립 카드 ---------- */
+const trips = [
+  ['🇰🇷','대한민국','안녕하세요!','설날에 떡국을 먹고 세배를 해요. 한복을 입고, 윷놀이를 즐겨요.'],
+  ['🇻🇳','베트남','신짜오!','쌀국수(퍼)가 유명해요. 전통 의상 아오자이를 입고, 음력 설 "뗏"을 지내요.'],
+  ['🇮🇳','인도','나마스테!','두 손을 모아 인사해요. 카레의 고향이고, 깨끗한 오른손으로 밥을 먹는 문화가 있어요.'],
+  ['🇯🇵','일본','곤니치와!','초밥과 라멘이 유명해요. 집에 들어갈 때 신발을 벗고, 기모노를 입어요.'],
+  ['🇲🇽','멕시코','올라!','타코와 마리아치 음악이 유명해요. "죽은 자들의 날" 축제 때 알록달록하게 꾸며요.'],
+  ['🇰🇪','케냐','잠보!','마사이족은 높이뛰기 춤으로 기쁨을 표현해요. 사파리와 마라톤 선수로 유명해요.'],
+  ['🇫🇷','프랑스','봉주르!','바게트와 크루아상의 나라. 만나면 볼을 가볍게 맞대는 "비즈" 인사를 해요.'],
+  ['🇹🇭','태국','사와디캅!','두 손을 모으는 "와이" 인사를 해요. 4월 송크란 축제에서는 서로 물을 뿌리며 축복해요.']
+];
+let visited = 0;
+function initTrip(){
+  const box = document.getElementById('tripBox');
+  trips.forEach(t=>{
+    const d = document.createElement('div');
+    d.className = 'tcard';
+    d.innerHTML = '<div class="inner">'
+      + '<div class="tface tfront"><div class="flag">'+t[0]+'</div><h3>'+t[1]+'</h3><small>눌러서 방문하기 ✈️</small></div>'
+      + '<div class="tface tback"><h3>'+t[0]+' "'+t[2]+'"</h3><p>'+t[3]+'</p></div></div>';
+    d.onclick = ()=>{
+      d.classList.toggle('flip');
+      if(!d.dataset.seen){
+        d.dataset.seen = '1'; visited++;
+        document.getElementById('tripCount').textContent = '방문한 나라: '+visited+' / 8';
+        if(visited === 8) complete(2);
+      }
+    };
+    box.appendChild(d);
+  });
+}
+
+/* ---------- 미션3 : 존중 vs 편견 판정 ---------- */
+const sortData = [ // [문장, true=존중]
+  ['"네 나라 음식 궁금해! 나도 한번 먹어 보고 싶어."', true],
+  ['"피부색이 어두우면 무서운 사람일 거야."', false],
+  ['"한국말이 서툴러도 괜찮아. 천천히 말해 줘."', true],
+  ['"외국에서 온 애랑은 짝이 되기 싫어."', false],
+  ['"손으로 밥을 먹는 건 더러운 거야."', false],
+  ['"너희 나라 명절은 어떻게 보내? 알려 줘!"', true],
+  ['"우리나라 문화가 세계에서 제일 우수해. 다른 건 이상해."', false],
+  ['"서로 달라서 배울 게 많아. 그게 더 재미있어!"', true]
+];
+let sIdx = 0, sScore = 0, sOrder = [];
+function initSort(){
+  sIdx = 0; sScore = 0;
+  sOrder = [...sortData].sort(()=>Math.random()-0.5);
+  document.getElementById('sortStart').style.display = 'none';
+  document.getElementById('sortBtns').style.display = 'flex';
+  document.getElementById('sortScore').textContent = '';
+  document.getElementById('sortFeed').textContent = '';
+  showSort();
+}
+function showSort(){
+  document.getElementById('sortCard').innerHTML =
+    '<span>Q'+(sIdx+1)+'. '+sOrder[sIdx][0]+'</span>';
+}
+function judge(ans){
+  const correct = sOrder[sIdx][1] === ans;
+  if(correct) sScore++;
+  document.getElementById('sortFeed').innerHTML = correct
+    ? '✅ <b>정답!</b> ' + (sOrder[sIdx][1] ? '궁금해하고 이해하려는 마음은 존중이에요.' : '겉모습이나 출신만으로 단정 짓는 것은 편견이에요.')
+    : '❌ <b>아쉬워요.</b> ' + (sOrder[sIdx][1] ? '이 문장은 상대를 이해하려는 존중의 말이에요.' : '이 문장은 한쪽으로 치우친 편견이에요. 문화에 우열은 없어요.');
+  sIdx++;
+  if(sIdx < sOrder.length){ showSort(); }
+  else {
+    document.getElementById('sortBtns').style.display = 'none';
+    document.getElementById('sortCard').textContent = '판정 끝!';
+    const btn = document.getElementById('sortStart');
+    btn.style.display = 'inline-block'; btn.textContent = '다시 도전 ↻';
+    document.getElementById('sortScore').textContent =
+      '⚖️ 결과: 8문제 중 '+sScore+'개 정확히 판정!' + (sScore>=7 ? ' 명판정단이에요! 🏆' : ' 7개 이상에 다시 도전해 보세요!');
+    if(sScore >= 7) complete(3);
+  }
+}
+
+/* ---------- 미션4 : 선택 게임 ---------- */
+const gameData = [
+  { q:'1️⃣ 베트남에서 온 하린이가 전학을 왔어요. 아직 한국말이 서툴러서 자기소개를 하다가 말이 막혔어요.',
+    a:[['끝까지 기다려 주고, 쉬는 시간에 먼저 다가가 말을 걸어요.',true],
+       ['발음이 이상하다고 친구들과 키득키득 웃어요.',false]],
+    ex:'👂 경청과 🤝 함께하기! 말이 서툰 것은 부끄러운 게 아니에요. 하린이는 두 나라 말을 배우는 중인 멋진 친구예요.' },
+  { q:'2️⃣ 급식에 처음 보는 다른 나라 음식이 나왔어요. 옆 친구가 "윽, 이상한 냄새!"라고 크게 말했어요.',
+    a:[['"우리랑 달라서 그래. 한 입 먹어 볼까? 난 궁금한데!"라고 말해요.',true],
+       ['"맞아, 진짜 이상해!"라고 맞장구치며 같이 얼굴을 찌푸려요.',false]],
+    ex:'👁️ 열린 눈! 낯선 음식은 "이상한" 게 아니라 "다른" 거예요. 그 음식을 먹고 자란 친구가 들으면 상처받을 수 있어요.' },
+  { q:'3️⃣ 온라인 게임에서 어떤 친구가 외국에서 온 친구에게 "너네 나라로 돌아가"라는 채팅을 썼어요.',
+    a:[['"그건 상처 주는 말이야"라고 말하고, 심하면 어른에게 알려요.',true],
+       ['나랑 상관없으니 그냥 모른 척해요.',false]],
+    ex:'💬 바른 말! 차별하는 말을 보고 그냥 지나치면 차별은 계속돼요. 말려 주는 한 사람이 큰 힘이 돼요.' },
+  { q:'4️⃣ 모둠 발표 주제로 "세계 여러 나라의 설날"을 조사하기로 했어요. 중국에서 온 유에가 같은 모둠이에요.',
+    a:[['"유에야, 중국 춘절 이야기 들려줄래? 네가 제일 잘 알겠다!"라고 부탁해요.',true],
+       ['유에는 한국말이 서투니까 발표에서 빼고 우리끼리 준비해요.',false]],
+    ex:'🤝 함께하기 + ⚖️ 공평! 친구의 문화는 모둠의 보물이에요. 역할을 빼는 것이 아니라 잘하는 것을 맡기는 게 진짜 존중이에요.' }
+];
+let gScore = 0, gDone = 0;
+function initGame(){
+  gScore = 0; gDone = 0;
+  document.getElementById('gameScore').textContent = '';
+  const box = document.getElementById('gameBox');
+  box.innerHTML = '';
+  gameData.forEach(item=>{
+    const div = document.createElement('div');
+    div.innerHTML = '<p style="margin-top:14px;"><b>'+item.q+'</b></p>';
+    const order = Math.random()<0.5 ? [0,1] : [1,0];
+    order.forEach(j=>{
+      const b = document.createElement('button');
+      b.className = 'choice'; b.textContent = item.a[j][0];
+      b.onclick = ()=>{
+        if(div.dataset.done) return;
+        div.dataset.done = '1';
+        div.querySelectorAll('.choice').forEach(c=>c.disabled=true);
+        b.classList.add(item.a[j][1]?'ok':'no');
+        const ex = div.querySelector('.explain');
+        ex.style.display='block';
+        ex.textContent = (item.a[j][1]?'✅ 훌륭한 선택! ':'❌ 아쉬워요. ') + item.ex;
+        gDone++; if(item.a[j][1]) gScore++;
+        if(gDone === gameData.length){
+          document.getElementById('gameScore').textContent =
+            '🎯 결과: '+gameData.length+'문제 중 '+gScore+'개의 존중하는 선택!';
+          if(gScore === gameData.length) complete(4);
+          else document.getElementById('gameScore').textContent += ' 다시 도전해서 모두 성공해 보세요!';
+        }
+      };
+      div.appendChild(b);
+    });
+    const ex = document.createElement('p'); ex.className='explain'; div.appendChild(ex);
+    box.appendChild(div);
+  });
+}
+
+/* ---------- 미션5 : 퀴즈 ---------- */
+const quizData = [
+  { q:'1. 문화에는 더 우수한 문화와 열등한 문화가 있다.', a:['O','X'], ans:1,
+    ex:'문화는 각 나라의 환경과 역사 속에서 만들어진 것이라 우열이 없어요. "다를 뿐, 틀린 게 아니에요."' },
+  { q:'2. 다음 중 "문화"에 해당하지 않는 것은?',
+    a:['명절에 먹는 음식','전통 의상','인사하는 방법','사람의 키'], ans:3,
+    ex:'키는 타고난 신체 특징이에요. 문화는 사람들이 함께 만들어 온 생활 방식이랍니다.' },
+  { q:'3. "손으로 밥을 먹는 나라는 이상한 나라야"라는 말은 무엇일까요?',
+    a:['과학적 사실','편견','칭찬','속담'], ans:1,
+    ex:'한쪽 기준으로만 판단한 편견이에요. 인도 등에서는 손으로 먹는 것이 음식에 대한 예의이자 오랜 문화예요.' },
+  { q:'4. 두 손을 모아 "나마스테"라고 인사하는 나라는?',
+    a:['인도','프랑스','멕시코','케냐'], ans:0,
+    ex:'인도의 인사예요. 프랑스는 "봉주르", 멕시코는 "올라", 케냐는 "잠보"라고 해요.' },
+  { q:'5. 전학 온 외국인 친구를 대하는 태도로 가장 알맞은 것은?',
+    a:['한국말이 서투니 말을 걸지 않는다','우리 문화만 빨리 배우라고 한다','먼저 인사하고 서로의 문화를 묻고 알려 준다','겉모습이 다르다고 쳐다본다'], ans:2,
+    ex:'존중은 서로 배우는 거예요. 내가 친구 문화를 배우고, 친구도 우리 문화를 자연스럽게 알게 돼요.' },
+  { q:'6. 문화 다양성이 지구촌의 "보물"인 이유로 알맞은 것은?',
+    a:['모두 똑같아질 수 있어서','서로 배우고 나누며 세상이 풍요로워져서','여행이 필요 없어져서','한 가지 음식만 먹을 수 있어서'], ans:1,
+    ex:'다양한 문화 덕분에 새로운 음식, 음악, 생각을 만나며 세상이 더 넓고 재미있어져요!' }
+];
+let qScore = 0, qDone = 0;
+function initQuiz(){
+  qScore = 0; qDone = 0;
+  document.getElementById('quizScore').textContent = '';
+  const box = document.getElementById('quizBox');
+  box.innerHTML = '';
+  quizData.forEach(item=>{
+    const div = document.createElement('div');
+    div.innerHTML = '<p style="margin-top:14px;"><b>'+item.q+'</b></p>';
+    item.a.forEach((t,j)=>{
+      const b = document.createElement('button');
+      b.className='choice'; b.textContent = t;
+      b.onclick = ()=>{
+        if(div.dataset.done) return;
+        div.dataset.done='1';
+        div.querySelectorAll('.choice').forEach(c=>c.disabled=true);
+        const ok = j===item.ans;
+        b.classList.add(ok?'ok':'no');
+        if(!ok) div.querySelectorAll('.choice')[item.ans].classList.add('ok');
+        const ex = div.querySelector('.explain');
+        ex.style.display='block';
+        ex.textContent = (ok?'✅ 정답! ':'❌ 땡! ') + item.ex;
+        qDone++; if(ok) qScore++;
+        if(qDone===quizData.length){
+          const msg = qScore===quizData.length ? ' 완벽해요! 🏆' : (qScore>=4 ? ' 잘했어요! 😊' : ' 배우기 미션을 다시 읽고 도전해 보세요!');
+          document.getElementById('quizScore').textContent =
+            '📊 점수: '+quizData.length+'문제 중 '+qScore+'개 정답!'+msg;
+          if(qScore>=4) complete(5);
+        }
+      };
+      div.appendChild(b);
+    });
+    const ex=document.createElement('p'); ex.className='explain'; div.appendChild(ex);
+    box.appendChild(div);
+  });
+}
+
+/* ---------- 미션6 : 존중 선언 ---------- */
+function makePromise(){
+  const when = document.querySelector('#whenTags input:checked');
+  const worry = document.getElementById('worry').value.trim();
+  const prom = document.getElementById('promise').value.trim();
+  const name = document.getElementById('resName').value.trim();
+  const keys = [...document.querySelectorAll('#keyTags input:checked')].map(k=>k.value);
+  if(!when || !prom || !name){
+    alert('1번(장소), 3번(선언), 5번(이름)은 꼭 채워 주세요!'); return;
+  }
+  document.getElementById('cardBody').innerHTML =
+    '<p>📍 <b>실천 장소</b> : '+when.value+'</p>'
+    + (worry ? '<p>👀 <b>내가 본 일</b> : '+worry+'</p>' : '')
+    + '<p>✨ <b>나의 선언</b> : "'+prom+'"</p>'
+    + (keys.length ? '<p>🔑 <b>사용한 열쇠</b> : '+keys.join(' · ')+'</p>' : '')
+    + '<p style="margin-top:10px;">— 지구촌 시민 연구원 <b>'+name+'</b> —</p>';
+  document.getElementById('promiseCard').style.display='block';
+  complete(6);
+}
+
+/* ---------- 미션7 : 스피드 퀴즈 ---------- */
+const countries = ['대한민국','베트남','인도','일본','멕시코','케냐','프랑스','태국','중국','이탈리아','튀르키예','미국'];
+const speedPool = [ // [이모지, 질문, 정답나라]
+  ['🙏','"나마스테"는 어느 나라 인사?','인도'],
+  ['🗣️','"신짜오"는 어느 나라 인사?','베트남'],
+  ['🗣️','"곤니치와"는 어느 나라 인사?','일본'],
+  ['🗣️','"올라"는 어느 나라 인사?','멕시코'],
+  ['🗣️','"잠보"는 어느 나라 인사?','케냐'],
+  ['🗣️','"봉주르"는 어느 나라 인사?','프랑스'],
+  ['🙏','"사와디캅"은 어느 나라 인사?','태국'],
+  ['🗣️','"니하오"는 어느 나라 인사?','중국'],
+  ['🍜','쌀국수 "퍼"의 고향은?','베트남'],
+  ['🍣','초밥의 고향은?','일본'],
+  ['🍕','피자의 고향은?','이탈리아'],
+  ['🌮','타코의 고향은?','멕시코'],
+  ['🍛','카레의 고향은?','인도'],
+  ['🥖','바게트의 고향은?','프랑스'],
+  ['🥟','딤섬의 고향은?','중국'],
+  ['🍢','케밥의 고향은?','튀르키예'],
+  ['👘','기모노는 어느 나라 전통 옷?','일본'],
+  ['👗','아오자이는 어느 나라 전통 옷?','베트남'],
+  ['🥻','사리는 어느 나라 전통 옷?','인도'],
+  ['🎎','한복은 어느 나라 전통 옷?','대한민국'],
+  ['💦','물 뿌리는 송크란 축제의 나라는?','태국'],
+  ['🏃','마라톤 선수로 유명한 사파리의 나라는?','케냐'],
+  ['🥢','설날에 떡국을 먹는 나라는?','대한민국'],
+  ['🧧','음력 설 "춘절"을 지내는 나라는?','중국']
+];
+let spScore=0, spCombo=0, spTime=60, spTimerId=null, spPlaying=false, spQueue=[];
+function startSpeed(){
+  spScore=0; spCombo=0; spTime=60; spPlaying=true;
+  spQueue=[...speedPool].sort(()=>Math.random()-0.5);
+  document.getElementById('spStart').style.display='none';
+  document.getElementById('spResult').textContent='';
+  document.getElementById('spScore').textContent='점수: 0점';
+  document.getElementById('spCombo').textContent='';
+  clearInterval(spTimerId);
+  spTimerId=setInterval(()=>{
+    spTime--;
+    const t=document.getElementById('spTimer');
+    t.textContent='⏱ '+spTime+'초';
+    t.classList.toggle('danger', spTime<=10);
+    if(spTime<=0) endSpeed();
+  },1000);
+  nextSpeed();
+}
+function nextSpeed(){
+  if(!spPlaying) return;
+  if(spQueue.length===0) spQueue=[...speedPool].sort(()=>Math.random()-0.5);
+  const q=spQueue.pop();
+  document.getElementById('speedQ').innerHTML =
+    '<div class="big">'+q[0]+'</div><div class="qt">'+q[1]+'</div>';
+  const wrongs=countries.filter(c=>c!==q[2]).sort(()=>Math.random()-0.5).slice(0,2);
+  const opts=[q[2],...wrongs].sort(()=>Math.random()-0.5);
+  const box=document.getElementById('spOpts');
+  box.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.textContent=o;
+    b.onclick=()=>{
+      if(!spPlaying) return;
+      const ok = o===q[2];
+      b.classList.add(ok?'flash-ok':'flash-no');
+      if(ok){
+        spScore++; spCombo++;
+        if(spCombo%3===0){ spScore++; document.getElementById('spCombo').textContent='🔥 '+spCombo+'콤보! 보너스 +1점!'; }
+        else document.getElementById('spCombo').textContent=spCombo>=2?('🔥 '+spCombo+'콤보!'):'';
+      } else {
+        spCombo=0;
+        document.getElementById('spCombo').textContent='💧 콤보 끊김!';
+      }
+      document.getElementById('spScore').textContent='점수: '+spScore+'점';
+      setTimeout(nextSpeed,250);
+    };
+    box.appendChild(b);
+  });
+}
+function endSpeed(){
+  spPlaying=false;
+  clearInterval(spTimerId);
+  document.getElementById('spOpts').innerHTML='';
+  document.getElementById('speedQ').innerHTML='<div class="big">🏁</div><div class="qt">시간 종료!</div>';
+  const btn=document.getElementById('spStart');
+  btn.style.display='inline-block'; btn.textContent='다시 도전! 🚀';
+  let grade = spScore>=18?'🌟 지구촌 박사!':spScore>=13?'✈️ 세계 여행가!':spScore>=10?'🎒 문화 탐험가!':'🌱 새싹 탐험가! 다시 도전해 보세요!';
+  document.getElementById('spResult').textContent='⚡ 최종 점수: '+spScore+'점 — '+grade;
+  if(spScore>=10) complete(7);
+}
+
+initTrip(); initGame(); initQuiz();
+</script>
+</body>
+</html>
